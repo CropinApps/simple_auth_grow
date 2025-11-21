@@ -19,7 +19,7 @@ class ApiKeyDeclaration extends ApiDeclaration {
   final String authKey;
   const ApiKeyDeclaration(
       String name, this.apiKey, this.authKey, this.authLocation,
-      {String baseUrl: "/"})
+      {String baseUrl = "/"})
       : super(name, baseUrl: baseUrl);
 }
 
@@ -83,7 +83,7 @@ class AmazonApiDeclaration extends ApiDeclaration {
     this.clientId,
     this.clientSecret,
     this.redirectUrl, {
-    String baseUrl: "/",
+    String baseUrl = "/",
     this.scopes,
   }) : super(name, baseUrl: baseUrl);
 }
@@ -99,7 +99,7 @@ class DropboxApiDeclaration extends ApiDeclaration {
     this.clientId,
     this.clientSecret,
     this.redirectUrl, {
-    String baseUrl: "/",
+    String baseUrl = "/",
     this.scopes,
   }) : super(name, baseUrl: baseUrl);
 }
@@ -115,7 +115,7 @@ class FacebookApiDeclaration extends ApiDeclaration {
     this.clientId,
     this.clientSecret,
     this.redirectUrl, {
-    String baseUrl: "/",
+    String baseUrl = "/",
     this.scopes,
   }) : super(name, baseUrl: baseUrl);
 }
@@ -131,7 +131,7 @@ class GithubApiDeclaration extends ApiDeclaration {
     this.clientId,
     this.clientSecret,
     this.redirectUrl, {
-    String baseUrl: "/",
+    String baseUrl = "/",
     this.scopes,
   }) : super(name, baseUrl: baseUrl);
 }
@@ -147,7 +147,7 @@ class InstagramApiDeclaration extends ApiDeclaration {
     this.clientId,
     this.clientSecret,
     this.redirectUrl, {
-    String baseUrl: "/",
+    String baseUrl = "/",
     this.scopes,
   }) : super(name, baseUrl: baseUrl);
 }
@@ -163,7 +163,7 @@ class LinkedInApiDeclaration extends ApiDeclaration {
     this.clientId,
     this.clientSecret,
     this.redirectUrl, {
-    String baseUrl: "/",
+    String baseUrl = "/",
     this.scopes,
   }) : super(name, baseUrl: baseUrl);
 }
@@ -176,7 +176,7 @@ class MicrosoftLiveDeclaration extends ApiDeclaration {
   final List<String>? scopes;
   const MicrosoftLiveDeclaration(
       String name, this.clientId, this.clientSecret, this.redirectUrl,
-      {String baseUrl: "/", this.scopes})
+      {String baseUrl = "/", this.scopes})
       : super(name, baseUrl: baseUrl);
 }
 
@@ -193,7 +193,7 @@ class AzureADApiDeclaration extends ApiDeclaration {
   const AzureADApiDeclaration(
       String name, this.clientId, this.resource, this.redirectUrl,
       {this.clientSecret = "native",
-      String baseUrl: "/",
+      String baseUrl = "/",
       String? authorizationUrl,
       String? tokenUrl,
       this.azureTennant = "\$azureTennant",
@@ -216,7 +216,7 @@ class AzureADV2ApiDeclaration extends ApiDeclaration {
   final List<String>? scopes;
   const AzureADV2ApiDeclaration(String name, this.clientId, this.redirectUrl,
       {this.clientSecret = "native",
-      String baseUrl: "/",
+      String baseUrl = "/",
       String? authorizationUrl,
       String? tokenUrl,
       this.azureTennant = "\$azureTennant",
@@ -241,7 +241,7 @@ class GoogleApiKeyApiDeclaration extends ApiDeclaration {
     this.clientId,
     this.redirectUrl, {
     this.clientSecret = "native",
-    String baseUrl: "/",
+    String baseUrl = "/",
     this.scopes,
   }) : super(name, baseUrl: baseUrl);
 }
@@ -257,7 +257,7 @@ class GoogleApiDeclaration extends ApiDeclaration {
     this.clientId,
     this.redirectUrl, {
     this.clientSecret = "native",
-    String baseUrl: "/",
+    String baseUrl = "/",
     this.scopes,
   }) : super(name, baseUrl: baseUrl);
 }
@@ -293,14 +293,14 @@ class Method {
   final bool authenticated;
 
   const Method(this.method,
-      {this.url: "/", this.headers: const {}, this.authenticated = true});
+      {this.url = "/", this.headers = const {}, this.authenticated = true});
 }
 
 @immutable
 class Get extends Method {
   const Get(
-      {String url: "/",
-      Map<String, String> headers: const {},
+      {String url = "/",
+      Map<String, String> headers = const {},
       bool authenticated = true})
       : super(HttpMethod.Get,
             url: url, headers: headers, authenticated: authenticated);
@@ -309,8 +309,8 @@ class Get extends Method {
 @immutable
 class Post extends Method {
   const Post(
-      {String url: "/",
-      Map<String, String> headers: const {},
+      {String url = "/",
+      Map<String, String> headers = const {},
       bool authenticated = true})
       : super(HttpMethod.Post,
             url: url, headers: headers, authenticated: authenticated);
@@ -319,8 +319,8 @@ class Post extends Method {
 @immutable
 class Delete extends Method {
   const Delete(
-      {String url: "/",
-      Map<String, String> headers: const {},
+      {String url = "/",
+      Map<String, String> headers = const {},
       bool authenticated = true})
       : super(HttpMethod.Delete,
             url: url, headers: headers, authenticated: authenticated);
@@ -329,8 +329,8 @@ class Delete extends Method {
 @immutable
 class Put extends Method {
   const Put(
-      {String url: "/",
-      Map<String, String> headers: const {},
+      {String url = "/",
+      Map<String, String> headers = const {},
       bool authenticated = true})
       : super(HttpMethod.Put,
             url: url, headers: headers, authenticated: authenticated);
@@ -339,8 +339,8 @@ class Put extends Method {
 @immutable
 class Patch extends Method {
   const Patch(
-      {String url: "/",
-      Map<String, String> headers: const {},
+      {String url = "/",
+      Map<String, String> headers = const {},
       bool authenticated = true})
       : super(HttpMethod.Patch,
             url: url, headers: headers, authenticated: authenticated);

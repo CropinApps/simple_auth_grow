@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:meta/meta.dart';
 import 'package:http/http.dart' as http;
+import 'package:meta/meta.dart';
 
 @immutable
 class Request {
@@ -14,8 +14,8 @@ class Request {
 
   Request(this.method, this.url,
       {this.body,
-      this.parameters: const {},
-      this.headers: const {},
+      this.parameters = const {},
+      this.headers = const {},
       this.authenticated = true});
 
   String _getMethod(String method) {
